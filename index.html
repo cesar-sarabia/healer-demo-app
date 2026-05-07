@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healer Demo App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Healer Demo App</h1>
+    <p class="subtitle">Test playground for the Playwright AI Healer plugin</p>
+  </header>
+
+  <main class="app-main">
+    <!-- LOGIN SECTION -->
+    <section id="login-section" class="card">
+      <h2>Login</h2>
+      <form id="login-form" class="form">
+        <label for="username-input">Username</label>
+        <input
+          id="username-input"
+          name="username"
+          type="text"
+          data-testid="username"
+          placeholder="Enter username"
+        />
+
+        <label for="password-input">Password</label>
+        <input
+          id="password-input"
+          name="password"
+          type="password"
+          data-testid="password"
+          placeholder="Enter password"
+        />
+
+        <button id="login-btn" type="button" data-testid="login-button">
+          Sign in
+        </button>
+        <p id="login-message" class="message"></p>
+      </form>
+    </section>
+
+    <!-- CONTACT FORM SECTION -->
+    <section id="contact-section" class="card">
+      <h2>Contact Form</h2>
+      <form id="contact-form" class="form">
+        <label for="name-input">Full name</label>
+        <input id="name-input" name="name" type="text" data-testid="contact-name" />
+
+        <label for="email-input">Email</label>
+        <input id="email-input" name="email" type="email" data-testid="contact-email" />
+
+        <label for="topic-select">Topic</label>
+        <select id="topic-select" name="topic" data-testid="contact-topic">
+          <option value="">Select a topic...</option>
+          <option value="support">Support</option>
+          <option value="sales">Sales</option>
+          <option value="feedback">Feedback</option>
+        </select>
+
+        <label for="message-input">Message</label>
+        <textarea
+          id="message-input"
+          name="message"
+          rows="3"
+          data-testid="contact-message"
+        ></textarea>
+
+        <button id="submit-contact-btn" type="button" data-testid="contact-submit">
+          Send message
+        </button>
+        <p id="contact-message" class="message"></p>
+      </form>
+    </section>
+
+    <!-- USERS TABLE SECTION -->
+    <section id="users-section" class="card">
+      <h2>Users</h2>
+      <div class="table-controls">
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search by name..."
+          data-testid="users-search"
+        />
+        <button id="add-user-btn" type="button" data-testid="add-user">
+          Add user
+        </button>
+      </div>
+
+      <table id="users-table" class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="users-tbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="modal hidden" data-testid="confirm-modal">
+    <div class="modal-content">
+      <h3 id="modal-title">Confirm action</h3>
+      <p id="modal-text">Are you sure?</p>
+      <div class="modal-actions">
+        <button id="modal-cancel-btn" type="button" data-testid="modal-cancel">
+          Cancel
+        </button>
+        <button id="modal-confirm-btn" type="button" data-testid="modal-confirm">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
